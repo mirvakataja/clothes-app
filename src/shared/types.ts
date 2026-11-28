@@ -148,3 +148,31 @@ export interface OutfitFilters {
   occasion?: Occasion | ''
   vibe?: Vibe | ''
 }
+
+export interface InspoProfile {
+  summary: string
+  vibes: string[]
+  colors: string[]
+  aesthetics: string[]
+  occasion: Occasion
+  primaryVibe: Vibe
+  categories: Category[]
+  silhouette: string
+  keywords: string[]
+}
+
+export interface InspoSuggestion {
+  id: string
+  title: string
+  occasion: Occasion
+  vibe: Vibe
+  rationale: string
+  matchScore: number
+  itemIds: string[]
+}
+
+export interface InspoMatchResult {
+  imagePath: string
+  profile: InspoProfile
+  suggestions: InspoSuggestion[]
+}

@@ -227,7 +227,7 @@ export function OutfitCanvas({
         placements,
         thumbnailDataUrl
       }
-      const outfit = initial
+      const outfit = initial?.id
         ? await window.atelier.updateOutfit({ id: initial.id, ...payload })
         : await window.atelier.createOutfit(payload)
       onSaved(outfit)
@@ -257,7 +257,7 @@ export function OutfitCanvas({
         style={{ width: 'min(1200px, 100%)', maxHeight: '95vh' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3>{initial ? 'Edit outfit' : 'Plan outfit'}</h3>
+        <h3>{initial?.id ? 'Edit outfit' : 'Plan outfit'}</h3>
         <div className="canvas-layout">
           <aside className="tray">
             <h4>Wardrobe</h4>

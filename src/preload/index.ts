@@ -5,6 +5,7 @@ import type {
   ClothingItem,
   ClothingItemInput,
   ClothingItemUpdate,
+  InspoMatchResult,
   Outfit,
   OutfitInput,
   OutfitUpdate
@@ -31,6 +32,8 @@ const api = {
 
   analyzeImage: (imagePath: string): Promise<ClothingAnalysis> =>
     ipcRenderer.invoke('ai:analyzeImage', imagePath),
+  matchInspo: (imagePath: string): Promise<InspoMatchResult> =>
+    ipcRenderer.invoke('ai:matchInspo', imagePath),
 
   listItems: (): Promise<ClothingItem[]> => ipcRenderer.invoke('items:list'),
   getItem: (id: string): Promise<ClothingItem | null> =>

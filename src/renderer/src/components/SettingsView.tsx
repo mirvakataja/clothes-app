@@ -66,8 +66,8 @@ export function SettingsView({ onToast }: Props): JSX.Element {
         <div className="settings-card" style={{ marginTop: '1rem' }}>
           <h3>OpenAI</h3>
           <p>
-            Used by bulk upload to suggest name, category, colors, brand, notes,
-            and tags from each photo (<code>gpt-4o-mini</code> vision).
+            Used by bulk upload and Inspo match (<code>gpt-4o-mini</code> vision)
+            to tag clothes and suggest wardrobe outfits from inspiration images.
           </p>
           <div className="field">
             <label htmlFor="openaiKey">API key</label>

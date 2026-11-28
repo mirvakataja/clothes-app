@@ -2,6 +2,7 @@ import { app, BrowserWindow, ipcMain, protocol, net, shell } from 'electron'
 import { join } from 'path'
 import { pathToFileURL } from 'url'
 import { analyzeClothingImage } from './analyzeClothing'
+import { matchInspoToWardrobe } from './inspoMatch'
 import {
   createItem,
   createOutfit,
@@ -89,6 +90,15 @@ function registerIpc(): void {
   ipcMain.handle('ai:analyzeImage', async (_e, imagePath: string) => {
     const settings = getSettings()
     return analyzeClothingImage(settings.openaiApiKey, imagePath)
+  })
+
+  ipcMain.handle('ai:matchInspo', async (_e, imagePath: string) => {
+    const settings = getSettings()
+    return matchInspoToWardrobe(
+      settings.openaiApiKey,
+      imagePath,
+      getAllItems()
+    )
   })
 
   ipcMain.handle('items:list', () => getAllItems())

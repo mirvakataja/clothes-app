@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import type { ClothingItem, Outfit } from '../../shared/types'
 import { WardrobeView } from './components/WardrobeView'
 import { OutfitsView } from './components/OutfitsView'
+import { InspoView } from './components/InspoView'
 import { SettingsView } from './components/SettingsView'
 import { Toast } from './components/Toast'
 
-type Tab = 'wardrobe' | 'outfits' | 'settings'
+type Tab = 'wardrobe' | 'outfits' | 'inspo' | 'settings'
 
 export default function App(): JSX.Element {
   const [tab, setTab] = useState<Tab>('wardrobe')
@@ -30,6 +31,15 @@ export default function App(): JSX.Element {
     return () => window.clearTimeout(t)
   }, [toast])
 
+  function handleOutfitSaved(outfit: Outfit): void {
+    setOutfits((prev) => {
+      const exists = prev.some((o) => o.id === outfit.id)
+      return exists
+        ? prev.map((o) => (o.id === outfit.id ? outfit : o))
+        : [outfit, ...prev]
+    })
+  }
+
   return (
     <div className="app-shell">
       <aside className="brand-panel">
@@ -49,6 +59,12 @@ export default function App(): JSX.Element {
             onClick={() => setTab('outfits')}
           >
             Outfits
+          </button>
+          <button
+            className={tab === 'inspo' ? 'active' : ''}
+            onClick={() => setTab('inspo')}
+          >
+            Inspo
           </button>
           <button
             className={tab === 'settings' ? 'active' : ''}
@@ -72,6 +88,13 @@ export default function App(): JSX.Element {
             items={items}
             outfits={outfits}
             onChange={setOutfits}
+            onToast={setToast}
+          />
+        )}
+        {tab === 'inspo' && (
+          <InspoView
+            items={items}
+            onOutfitSaved={handleOutfitSaved}
             onToast={setToast}
           />
         )}
